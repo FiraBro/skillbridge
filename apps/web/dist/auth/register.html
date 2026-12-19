@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | Join Skillbridge</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <a href="/" class="brand-logo">SKILL<span>BRIDGE</span></a>
+          <h1>Create account</h1>
+          <p>Join the next generation of verified talent.</p>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <form id="register-form">
+          <div class="form-group">
+            <label>I want to join as a...</label>
+            <div class="role-selection">
+              <label class="role-card selected" id="role-dev">
+                <input type="radio" name="role" value="developer" checked />
+                <span class="role-icon">💻</span>
+                <span class="role-name">Developer</span>
+                <span class="role-desc">Looking for work</span>
+              </label>
+              <label class="role-card" id="role-client">
+                <input type="radio" name="role" value="client" />
+                <span class="role-icon">🏢</span>
+                <span class="role-name">Client</span>
+                <span class="role-desc">Hiring talent</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="John Doe"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <div class="input-wrapper">
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="name@company.com"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-wrapper">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Min. 8 characters"
+                required
+                minlength="8"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <div class="input-wrapper">
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Create Account</button>
+        </form>
+
+        <div class="auth-footer">
+          Already using Skillbridge? <a href="login.html">Sign In</a>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

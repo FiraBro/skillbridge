@@ -1,7 +1,7 @@
 services:
   api:
     build:
-      context: ../../apps/backend-go
+      context: ../../apps/api
       dockerfile: ../../infra/docker/backend.Dockerfile
     ports:
       - "4000:4000"
@@ -9,8 +9,9 @@ services:
       NODE_ENV: production
       PORT: 4000
       DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL to a PostgreSQL database reachable from Docker}
-      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?Set JWT_ACCESS_SECRET in the root .env file}
-      JWT_RESET_SECRET: ${JWT_RESET_SECRET:?Set JWT_RESET_SECRET in the root .env file}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the root .env file}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-}
+      JWT_RESET_SECRET: ${JWT_RESET_SECRET:-}
       FRONTEND_URL: http://localhost:5173
       API_BASE_URL: http://localhost:4000
       GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
@@ -20,7 +21,8 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
-      - api_uploads:/app/uploads
+      - api_uploads:/app/src/modules/uploads
+
   web:
     build:
       context: ../../apps/web
@@ -29,5 +31,6 @@ services:
       - "5173:5173"
     environment:
       VITE_API_PROXY_TARGET: http://api:4000
+
 volumes:
   api_uploads:
